@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1A5F5A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Esercizi per Maria Grazia</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE6;
+      --border: #DDD4C4;
+      --text: #1E2421;
+      --text-muted: #525B56;
+      --primary: #1A5F5A;
+      --primary-hover: #144B47;
+      --primary-soft: #E5F2F0;
+      --accent: #B86B19;
+      --accent-soft: #FDF3E7;
+      --success: #1E7A3E;
+      --success-soft: #E8F6ED;
+      --error: #B83227;
+      --error-soft: #FDECEB;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 3px 12px rgba(30, 36, 33, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(26, 95, 90, 0.18);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 19px;
+      line-height: 1.5;
+      touch-action: manipulation;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 52px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-neutral {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: #FFFFFF;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      min-height: 48px;
+      padding: 10px 16px;
+      font-size: 17px;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-topbar {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      min-height: 48px;
+      padding: 8px 16px;
+      font-size: 17px;
+    }
+    .btn-topbar:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .btn-topbar.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      border-color: #FFFFFF;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 22px 18px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 26px;
+      margin: 0 0 12px;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    /* Home Grid */
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .home-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .home-card-icon {
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badge-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #A6D9B8;
+    }
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #A3D1CD;
+    }
+    .badge-accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #EBC79E;
+    }
+
+    /* Schede selector list */
+    .schede-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .scheda-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Timer bar */
+    .timer-panel {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-clock {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 110px;
+    }
+
+    .timer-progress-track {
+      width: 100%;
+      height: 12px;
+      background: #CBE4E1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .timer-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s linear;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Memory stimulus displays */
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    @media (max-width: 560px) {
+      .word-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .word-tile {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .pairs-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      margin: 12px 0;
+    }
+
+    .pairs-table td {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      padding: 14px 18px;
+      font-size: 23px;
+      font-weight: 700;
+      text-align: center;
+      width: 50%;
+    }
+
+    .pairs-table td:first-child {
+      border-right: none;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      color: var(--primary);
+    }
+    .pairs-table td:last-child {
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .story-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      font-size: 23px;
+      line-height: 1.65;
+      margin: 16px 0;
+    }
+
+    /* Symbol grid (Scheda 2) */
+    .symbol-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    .symbol-table {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      border-collapse: collapse;
+    }
+
+    .symbol-table th, .symbol-table td {
+      border: 2px solid var(--border);
+      text-align: center;
+      padding: 10px;
+      height: 76px;
+      min-width: 72px;
+    }
+
+    .symbol-table th {
+      background: var(--surface-alt);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+      height: 52px;
+    }
+
+    .symbol-cell-static {
+      font-size: 38px;
+      background: #FFFFFF;
+      line-height: 1;
+    }
+
+    .symbol-cell-btn {
+      width: 100%;
+      height: 68px;
+      min-height: 68px;
+      background: #FFFFFF;
+      border: 2px solid var(--primary-soft);
+      border-radius: 10px;
+      font-size: 36px;
+      padding: 4px;
+    }
+    .symbol-cell-btn.active-cell {
+      border: 3px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .symbol-palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      margin: 14px 0 20px;
+    }
+
+    .palette-btn {
+      min-width: 64px;
+      min-height: 60px;
+      font-size: 32px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      padding: 6px 14px;
+    }
+    .palette-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    /* Inputs & questions */
+    .input-box, .textarea-box {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 16px;
+      font-size: 20px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--text);
+    }
+
+    .input-box:focus, .textarea-box:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26, 95, 90, 0.2);
+    }
+
+    .textarea-box {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .words-input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    .question-block {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .question-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .pair-answer-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .pair-answer-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .pair-prompt-chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 2px solid #A3D1CD;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: 21px;
+      text-align: center;
+    }
+
+    /* Results feedback */
+    .result-banner {
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: 2px solid;
+      margin-bottom: 18px;
+    }
+    .result-banner.good {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532A;
+    }
+    .result-banner.mid {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #7A440B;
+    }
+
+    .review-item {
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #FFFFFF;
+    }
+    .review-item.ok {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+    .review-item.ko {
+      border-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    /* Sequences section */
+    .tabs-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1 1 170px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      color: var(--text);
+      min-height: 54px;
+      padding: 10px 14px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .seq-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .seq-card.solved {
+      border-color: var(--success);
+    }
+
+    .seq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .seq-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .seq-num {
+      min-width: 64px;
+      height: 56px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seq-input {
+      width: 108px;
+      height: 56px;
+      min-height: 56px;
+      padding: 6px 10px;
+      text-align: center;
+      font-size: 23px;
+      font-weight: 800;
+      border: 3px solid var(--primary);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+    .seq-input.input-ok {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+    .seq-input.input-ko {
+      border-color: var(--error);
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .seq-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .seq-feedback {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+    }
+    .seq-feedback.ok {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 2px solid #A6D9B8;
+    }
+    .seq-feedback.ko {
+      background: var(--error-soft);
+      color: var(--error);
+      border: 2px solid #E9B0AB;
+    }
+
+    .seq-rule-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 2px solid #EBC79E;
+      color: #5D3305;
+    }
+
+    /* Progress bar */
+    .progress-bar-track {
+      width: 100%;
+      height: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 25, 22, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mt-12 { margin-top: 12px; }
+    .mt-18 { margin-top: 18px; }
+    .mb-12 { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <button id="btn-home" class="btn-topbar" type="button" aria-label="Torna alla Home">🏠 Home</button>
+        <h1 id="topbar-title" class="topbar-title">Esercizi per Maria Grazia</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-nav-memory" class="btn-topbar" type="button">🧠 Memoria</button>
+        <button id="btn-nav-sequences" class="btn-topbar" type="button">🔢 Sequenze</button>
+        <button id="btn-nav-progress" class="btn-topbar" type="button">📊 Progressi</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="container"></main>
+
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">Conferma</h3>
+      <p id="modal-message"></p>
+      <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:20px; flex-wrap:wrap;">
+        <button id="modal-cancel" class="btn-neutral" type="button">Annulla</button>
+        <button id="modal-confirm" class="btn-danger" type="button">Conferma</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'esercizi_tablet_progress_v1';
+
+      // =========================================================
+      // DATI ESERCIZI DI MEMORIA (da Esercizi_memoria_intermedia.docx)
+      // =========================================================
+      var MEMORY_EXERCISES = [
+        {
+          id: 'scheda1a',
+          badge: 'Scheda 1 • Parte 1',
+          title: 'Ricordo di parole',
+          type: 'word_grid',
+          recommendedSeconds: 40,
+          instruction: 'Osserva e memorizza per circa 40 secondi. Poi copri la parte da memorizzare prima di rispondere.',
+          rows: [
+            ['ponte', 'limone', 'chiave'],
+            ['nuvola', 'scarpa', 'treno'],
+            ['candela', 'pesce', 'libro'],
+            ['sedia', 'moneta', 'fiore']
+          ],
+          questions: [
+            {
+              id: 'q_all_words',
+              kind: 'all_words',
+              prompt: '1. Scrivi tutte le parole che ricordi, in qualsiasi ordine.',
+              expectedWords: ['ponte', 'limone', 'chiave', 'nuvola', 'scarpa', 'treno', 'candela', 'pesce', 'libro', 'sedia', 'moneta', 'fiore']
+            },
+            {
+              id: 'q_row1_center',
+              kind: 'exact_word',
+              prompt: '2. Quale parola era nella prima riga, al centro?',
+              answer: 'limone'
+            },
+            {
+              id: 'q_last_center',
+              kind: 'exact_word',
+              prompt: '3. Quale parola era nell’ultima riga, al centro?',
+              answer: 'moneta'
+            }
+          ]
+        },
+        {
+          id: 'scheda1b',
+          badge: 'Scheda 1 • Parte 2',
+          title: 'Coppie di parole (Scheda 1)',
+          type: 'pairs',
+          recommendedSeconds: 45,
+          instruction: 'Osserva e memorizza per circa 45 secondi. Poi copri la parte da memorizzare prima di rispondere.',
+          pairs: [
+            ['luna', 'ponte'],
+            ['vetro', 'mela'],
+            ['sedia', 'vento'],
+            ['chiave', 'nave'],
+            ['cane', 'lampada'],
+            ['libro', 'mare'],
+            ['treno', 'foglia'],
+            ['tazza', 'neve']
+          ],
+          prompts: [
+            { word: 'chiave', answer: 'nave' },
+            { word: 'libro', answer: 'mare' },
+            { word: 'luna', answer: 'ponte' },
+            { word: 'tazza', answer: 'neve' },
+            { word: 'sedia', answer: 'vento' },
+            { word: 'treno', answer: 'foglia' },
+            { word: 'vetro', answer: 'mela' },
+            { word: 'cane', answer: 'lampada' }
+          ]
+        },
+        {
+          id: 'scheda2',
+          badge: 'Scheda 2',
+          title: 'Posizione delle figure',
+          type: 'symbol_grid',
+          recommendedSeconds: 45,
+          instruction: 'Osserva e memorizza per circa 45 secondi. Poi copri la parte da memorizzare prima di rispondere.',
+          colHeaders: ['1', '2', '3', '4'],
+          rowHeaders: ['A', 'B', 'C'],
+          symbols: ['○', '△', '□', '◇', '★'],
+          grid: [
+            ['○', '△', '□', '★'],
+            ['◇', '□', '○', '△'],
+            ['★', '◇', '△', '○']
+          ],
+          questions: [
+            {
+              id: 'q1_stars',
+              kind: 'two_cells',
+              prompt: '1. In quali due caselle si trovavano le stelle?',
+              answers: ['A4', 'C1']
+            },
+            {
+              id: 'q2_b3',
+              kind: 'symbol_pick',
+              prompt: '2. Quale figura occupava la casella B3?',
+              answer: '○'
+            },
+            {
+              id: 'q3_circles',
+              kind: 'number',
+              prompt: '3. Quanti cerchi c’erano in tutto?',
+              answer: '3'
+            },
+            {
+              id: 'q4_square_a',
+              kind: 'cell',
+              prompt: '4. In quale casella si trovava il quadrato della riga A?',
+              answer: 'A3'
+            }
+          ]
+        },
+        {
+          id: 'scheda3',
+          badge: 'Scheda 3',
+          title: 'Coppie di parole',
+          type: 'pairs',
+          recommendedSeconds: 45,
+          instruction: 'Osserva e memorizza per circa 45 secondi. Poi copri la parte da memorizzare prima di rispondere.',
+          pairs: [
+            ['luna', 'ponte'],
+            ['vetro', 'mela'],
+            ['sedia', 'vento'],
+            ['chiave', 'nave'],
+            ['cane', 'lampada'],
+            ['libro', 'mare'],
+            ['treno', 'foglia'],
+            ['tazza', 'neve']
+          ],
+          prompts: [
+            { word: 'chiave', answer: 'nave' },
+            { word: 'libro', answer: 'mare' },
+            { word: 'luna', answer: 'ponte' },
+            { word: 'tazza', answer: 'neve' },
+            { word: 'sedia', answer: 'vento' },
+            { word: 'treno', answer: 'foglia' },
+            { word: 'vetro', answer: 'mela' },
+            { word: 'cane', answer: 'lampada' }
+          ]
+        },
+        {
+          id: 'scheda4',
+          badge: 'Scheda 4',
+          title: 'Ricordo di un breve racconto',
+          type: 'story',
+          recommendedSeconds: 60,
+          instruction: 'Osserva e memorizza per circa 60 secondi. Poi copri la parte da memorizzare prima di rispondere.',
+          story: 'Martedì mattina Elena è andata alla biblioteca di via Roma. È arrivata alle nove con uno zaino verde. Ha restituito due libri e ne ha presi in prestito tre. Prima di tornare a casa ha comprato quattro mele al mercato. Alle dieci e mezza ha telefonato a suo fratello Luca.',
+          questions: [
+            {
+              id: 's_q1',
+              prompt: '1. In quale giorno della settimana è uscita Elena?',
+              reference: 'Martedì (martedì mattina)',
+              keywords: ['martedi', 'martedì']
+            },
+            {
+              id: 's_q2',
+              prompt: '2. Dove è andata per prima?',
+              reference: 'Alla biblioteca di via Roma',
+              keywords: ['biblioteca', 'roma']
+            },
+            {
+              id: 's_q3',
+              prompt: '3. A che ora è arrivata?',
+              reference: 'Alle nove (9:00)',
+              keywords: ['nove', '9']
+            },
+            {
+              id: 's_q4',
+              prompt: '4. Quanti libri ha preso in prestito?',
+              reference: 'Tre libri (3)',
+              keywords: ['tre', '3']
+            },
+            {
+              id: 's_q5',
+              prompt: '5. Che cosa ha comprato e in quale quantità?',
+              reference: 'Quattro mele (4 mele)',
+              keywords: ['quattro', '4', 'mele']
+            },
+            {
+              id: 's_q6',
+              prompt: '6. A chi ha telefonato Elena?',
+              reference: 'A suo fratello Luca',
+              keywords: ['luca', 'fratello']
+            }
+          ]
+        }
+      ];
+
+      // =========================================================
+      // DATI SEQUENZE LOGICHE (32 sequenze verificate)
+      // =========================================================
+      var SEQUENCE_LEVELS = [
+        {
+          id: 'L1',
+          name: 'Livello 1',
+          subtitle: 'Passi costanti (+ / −)',
+          items: [
+            { id: 'L1_01', num: '01', given: [2, 4, 6, 8, 10, 12], ans: [14, 16], rule: 'Si aggiunge sempre +2 al numero precedente (12 + 2 = 14, 14 + 2 = 16).' },
+            { id: 'L1_02', num: '02', given: [1, 4, 7, 10, 13, 16], ans: [19, 22], rule: 'Si aggiunge sempre +3 al numero precedente (16 + 3 = 19, 19 + 3 = 22).' },
+            { id: 'L1_03', num: '03', given: [20, 18, 16, 14, 12, 10], ans: [8, 6], rule: 'Si toglie sempre −2 dal numero precedente (10 − 2 = 8, 8 − 2 = 6).' },
+            { id: 'L1_04', num: '04', given: [5, 10, 15, 20, 25, 30], ans: [35, 40], rule: 'Si aggiunge sempre +5 al numero precedente (30 + 5 = 35, 35 + 5 = 40).' },
+            { id: 'L1_05', num: '05', given: [30, 25, 20, 15, 10, 5], ans: [0, -5], rule: 'Si toglie sempre −5 dal numero precedente (5 − 5 = 0, 0 − 5 = −5).' },
+            { id: 'L1_06', num: '06', given: [3, 6, 9, 12, 15, 18], ans: [21, 24], rule: 'Si aggiunge sempre +3 al numero precedente (18 + 3 = 21, 21 + 3 = 24).' },
+            { id: 'L1_07', num: '07', given: [10, 20, 30, 40, 50, 60], ans: [70, 80], rule: 'Si aggiunge sempre +10 al numero precedente (60 + 10 = 70, 70 + 10 = 80).' },
+            { id: 'L1_08', num: '08', given: [16, 14, 12, 10, 8, 6], ans: [4, 2], rule: 'Si toglie sempre −2 dal numero precedente (6 − 2 = 4, 4 − 2 = 2).' }
+          ]
+        },
+        {
+          id: 'L2',
+          name: 'Livello 2',
+          subtitle: 'Moltiplicazioni, divisioni e regole alternate',
+          items: [
+            { id: 'L2_01', num: '01', given: [1, 2, 4, 8, 16, 32], ans: [64, 128], rule: 'Ogni numero si raddoppia (×2): 32 × 2 = 64, 64 × 2 = 128.' },
+            { id: 'L2_02', num: '02', given: [2187, 729, 243, 81, 27, 9], ans: [3, 1], rule: 'Ogni numero si divide per 3 (÷3): 9 ÷ 3 = 3, 3 ÷ 3 = 1.' },
+            { id: 'L2_03', num: '03', given: [2, 5, 7, 10, 12, 15], ans: [17, 20], rule: 'Si alternano +3 e +2: 15 + 2 = 17, 17 + 3 = 20.' },
+            { id: 'L2_04', num: '04', given: [10, 8, 11, 9, 12, 10], ans: [13, 11], rule: 'Si alternano −2 e +3: 10 + 3 = 13, 13 − 2 = 11.' },
+            { id: 'L2_05', num: '05', given: [2, 10, 4, 20, 6, 30], ans: [8, 40], rule: 'Due sequenze alternate: le posizioni dispari salgono di +2 (2, 4, 6, 8) e le posizioni pari sono il quintuplo (×5) del numero precedente (8 × 5 = 40).' },
+            { id: 'L2_06', num: '06', given: [3, 6, 4, 8, 6, 12], ans: [10, 20], rule: 'Si alternano ×2 e −2: 12 − 2 = 10, 10 × 2 = 20.' },
+            { id: 'L2_07', num: '07', given: [2, 6, 5, 9, 8, 12], ans: [11, 15], rule: 'Si alternano +4 e −1: 12 − 1 = 11, 11 + 4 = 15.' },
+            { id: 'L2_08', num: '08', given: [384, 192, 96, 48, 24, 12], ans: [6, 3], rule: 'Ogni numero si dimezza (÷2): 12 ÷ 2 = 6, 6 ÷ 2 = 3.' }
+          ]
+        },
+        {
+          id: 'L3',
+          name: 'Livello 3',
+          subtitle: 'Regole che cambiano',
+          items: [
+            { id: 'L3_01', num: '01', given: [1, 3, 6, 10, 15, 21], ans: [28, 36], rule: 'La differenza cresce di 1 ogni volta (+2, +3, +4, +5, +6...): 21 + 7 = 28, 28 + 8 = 36.' },
+            { id: 'L3_02', num: '02', given: [2, 5, 10, 17, 26, 37], ans: [50, 65], rule: 'Si sommano i numeri dispari successivi (+3, +5, +7, +9, +11...): 37 + 13 = 50, 50 + 15 = 65.' },
+            { id: 'L3_03', num: '03', given: [1, 4, 9, 16, 25, 36], ans: [49, 64], rule: 'Quadrati dei numeri naturali (1², 2², 3², 4², 5², 6²...): 7² = 49, 8² = 64.' },
+            { id: 'L3_04', num: '04', given: [1, 1, 2, 3, 5, 8], ans: [13, 21], rule: 'Sequenza di Fibonacci: ogni numero è la somma dei due precedenti (5 + 8 = 13, 8 + 13 = 21).' },
+            { id: 'L3_05', num: '05', given: [4, 8, 7, 14, 13, 26], ans: [25, 50], rule: 'Si alternano ×2 e −1: 26 − 1 = 25, 25 × 2 = 50.' },
+            { id: 'L3_06', num: '06', given: [40, 39, 37, 34, 30, 25], ans: [19, 12], rule: 'Si sottrae un numero crescente ogni volta (−1, −2, −3, −4, −5...): 25 − 6 = 19, 19 − 7 = 12.' },
+            { id: 'L3_07', num: '07', given: [2, 5, 11, 23, 47, 95], ans: [191, 383], rule: 'Ogni numero è il doppio del precedente più 1 (×2 + 1): 95 × 2 + 1 = 191, 191 × 2 + 1 = 383.' },
+            { id: 'L3_08', num: '08', given: [1, 4, 2, 9, 3, 16], ans: [4, 25], rule: 'Due sequenze alternate: le posizioni dispari contano +1 (1, 2, 3, 4) e quelle pari sono i quadrati successivi (2²=4, 3²=9, 4²=16, 5²=25).' }
+          ]
+        },
+        {
+          id: 'ANCORA',
+          name: 'Ancora…',
+          subtitle: 'Sfide extra di ragionamento',
+          items: [
+            { id: 'A_01', num: '01', given: [2, 4, 7, 11, 16, 22], ans: [29, 37], rule: 'La differenza cresce di 1 ogni volta (+2, +3, +4, +5, +6...): 22 + 7 = 29, 29 + 8 = 37.' },
+            { id: 'A_02', num: '02', given: [30, 29, 27, 24, 20, 15], ans: [9, 2], rule: 'Si sottrae un numero crescente ogni volta (−1, −2, −3, −4, −5...): 15 − 6 = 9, 9 − 7 = 2.' },
+            { id: 'A_03', num: '03', given: [2, 3, 5, 8, 13, 21], ans: [34, 55], rule: 'Ogni numero è la somma dei due precedenti: 13 + 21 = 34, 21 + 34 = 55.' },
+            { id: 'A_04', num: '04', given: [3, 4, 7, 12, 19, 28], ans: [39, 52], rule: 'Si sommano i numeri dispari successivi (+1, +3, +5, +7, +9...): 28 + 11 = 39, 39 + 13 = 52.' },
+            { id: 'A_05', num: '05', given: [4, 9, 16, 25, 36, 49], ans: [64, 81], rule: 'Quadrati dei numeri a partire da 2 (2², 3², 4², 5², 6², 7²...): 8² = 64, 9² = 81.' },
+            { id: 'A_06', num: '06', given: [70, 68, 64, 58, 50, 40], ans: [28, 14], rule: 'Si sottraggono i numeri pari crescenti (−2, −4, −6, −8, −10...): 40 − 12 = 28, 28 − 14 = 14.' },
+            { id: 'A_07', num: '07', given: [1, 3, 4, 7, 11, 18], ans: [29, 47], rule: 'Ogni numero è la somma dei due precedenti (1+3=4, 3+4=7...): 11 + 18 = 29, 18 + 29 = 47.' },
+            { id: 'A_08', num: '08', given: [4, 6, 10, 12, 16, 18], ans: [22, 24], rule: 'Si alternano +2 e +4: 18 + 4 = 22, 22 + 2 = 24.' }
+          ]
+        }
+      ];
+
+      // =========================================================
+      // STATO & PERSISTENZA
+      // =========================================================
+      function loadProgress() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            return { solvedSequences: {}, memoryHistory: [] };
+          }
+          var parsed = JSON.parse(raw);
+          return {
+            solvedSequences: parsed && typeof parsed.solvedSequences === 'object' && parsed.solvedSequences !== null ? parsed.solvedSequences : {},
+            memoryHistory: Array.isArray(parsed && parsed.memoryHistory) ? parsed.memoryHistory : []
+          };
+        } catch (e) {
+          return { solvedSequences: {}, memoryHistory: [] };
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+        } catch (e) {
+          // Ignora eventuali limiti storage
+        }
+      }
+
+      var state = {
+        view: 'home', // 'home' | 'memory-list' | 'memory-run' | 'sequences' | 'progress'
+        activeSeqLevel: 'L1',
+        seqInputs: {},     // { [seqId]: [val1, val2] }
+        seqFeedback: {},   // { [seqId]: { ok: bool, msg: string, c1: bool, c2: bool } }
+        seqShowRule: {},   // { [seqId]: bool }
+        memorySession: null,
+        timerInterval: null,
+        progress: loadProgress()
+      };
+
+      var root = document.getElementById('app-root');
+      var topTitle = document.getElementById('topbar-title');
+
+      // =========================================================
+      // UTILITY
+      // =========================================================
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function normText(str) {
+        return String(str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, ' ');
+      }
+
+      function stripAccents(str) {
+        return normText(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function formatDateTime(ts) {
+        try {
+          var d = new Date(ts);
+          return d.toLocaleString('it-IT', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function stopTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+      }
+
+      function countSolvedTotal() {
+        var count = 0;
+        SEQUENCE_LEVELS.forEach(function (lvl) {
+          lvl.items.forEach(function (item) {
+            if (state.progress.solvedSequences[item.id]) count++;
+          });
+        });
+        return count;
+      }
+
+      function countSolvedInLevel(lvl) {
+        var count = 0;
+        lvl.items.forEach(function (item) {
+          if (state.progress.solvedSequences[item.id]) count++;
+        });
+        return count;
+      }
+
+      function getBestMemoryRecord(schedaId) {
+        var best = null;
+        state.progress.memoryHistory.forEach(function (entry) {
+          if (entry.id === schedaId) {
+            if (!best || entry.score > best.score) best = entry;
+          }
+        });
+        return best;
+      }
+
+      // Modal di conferma
+      var modalEl = document.getElementById('confirm-modal');
+      var modalTitleEl = document.getElementById('modal-title');
+      var modalMsgEl = document.getElementById('modal-message');
+      var modalConfirmBtn = document.getElementById('modal-confirm');
+      var modalCancelBtn = document.getElementById('modal-cancel');
+      var pendingModalAction = null;
+
+      function openConfirm(title, message, onConfirm) {
+        modalTitleEl.textContent = title;
+        modalMsgEl.textContent = message;
+        pendingModalAction = onConfirm;
+        modalEl.classList.remove('hidden');
+      }
+
+      modalCancelBtn.addEventListener('click', function () {
+        modalEl.classList.add('hidden');
+        pendingModalAction = null;
+      });
+
+      modalConfirmBtn.addEventListener('click', function () {
+        modalEl.classList.add('hidden');
+        var fn = pendingModalAction;
+        pendingModalAction = null;
+        if (fn) fn();
+      });
+
+      // =========================================================
+      // NAVIGAZIONE
+      // =========================================================
+      function navigate(view) {
+        if (view !== 'memory-run') {
+          stopTimer();
+        }
+        state.view = view;
+        render();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      document.getElementById('btn-home').addEventListener('click', function () {
+        navigate('home');
+      });
+      document.getElementById('btn-nav-memory').addEventListener('click', function () {
+        navigate('memory-list');
+      });
+      document.getElementById('btn-nav-sequences').addEventListener('click', function () {
+        navigate('sequences');
+      });
+      document.getElementById('btn-nav-progress').addEventListener('click', function () {
+        navigate('progress');
+      });
+
+      function updateTopbarButtons() {
+        var map = {
+          'btn-home': state.view === 'home',
+          'btn-nav-memory': state.view === 'memory-list' || state.view === 'memory-run',
+          'btn-nav-sequences': state.view === 'sequences',
+          'btn-nav-progress': state.view === 'progress'
+        };
+        Object.keys(map).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (map[id]) el.classList.add('active');
+          else el.classList.remove('active');
+        });
+      }
+
+      // =========================================================
+      // RENDER PRINCIPALE
+      // =========================================================
+      function render() {
+        updateTopbarButtons();
+        if (state.view === 'home') {
+          topTitle.textContent = 'Esercizi per Maria Grazia';
+          renderHome();
+        } else if (state.view === 'memory-list') {
+          topTitle.textContent = 'Esercizi di Memoria';
+          renderMemoryList();
+        } else if (state.view === 'memory-run') {
+          topTitle.textContent = 'Esercizio di Memoria';
+          renderMemoryRun();
+        } else if (state.view === 'sequences') {
+          topTitle.textContent = 'Sequenze Logiche';
+          renderSequences();
+        } else if (state.view === 'progress') {
+          topTitle.textContent = 'Progressi e Storico';
+          renderProgress();
+        }
+      }
+
+      // =========================================================
+      // VISTA HOME
+      // =========================================================
+      function renderHome() {
+        var totalSolvedSeq = countSolvedTotal();
+        var memDoneCount = state.progress.memoryHistory.length;
+        var uniqueMemDone = {};
+        state.progress.memoryHistory.forEach(function (h) { uniqueMemDone[h.id] = true; });
+        var uniqueMemCount = Object.keys(uniqueMemDone).length;
+
+        root.innerHTML =
+          '<div class="card">' +
+            '<h2>Ciao, Maria Grazia!</h2>' +
+            '<p class="muted">Gli esercizi di oggi per allenare la mente con calma: caratteri grandi, pulsanti comodi e salvataggio automatico sul dispositivo.</p>' +
+          '</div>' +
+          '<div class="home-grid">' +
+            '<div class="home-card">' +
+              '<div>' +
+                '<div class="home-card-icon">🧠</div>' +
+                '<h3 style="margin-top:10px;">Esercizi di Memoria</h3>' +
+                '<p class="muted">5 schede guidate con timer automatico: parole, figure su griglia, coppie di parole e breve racconto.</p>' +
+                '<div class="badge badge-primary">' + uniqueMemCount + ' / ' + MEMORY_EXERCISES.length + ' schede provate (' + memDoneCount + ' sessioni)</div>' +
+              '</div>' +
+              '<button id="home-go-memory" class="btn-primary" type="button">Apri Esercizi di Memoria →</button>' +
+            '</div>' +
+            '<div class="home-card">' +
+              '<div>' +
+                '<div class="home-card-icon">🔢</div>' +
+                '<h3 style="margin-top:10px;">Sequenze Logiche</h3>' +
+                '<p class="muted">32 sequenze numeriche divise in 4 livelli di difficoltà, con verifica immediata, regola spiegata e soluzione.</p>' +
+                '<div class="badge badge-success">' + totalSolvedSeq + ' / 32 sequenze risolte</div>' +
+              '</div>' +
+              '<button id="home-go-seq" class="btn-primary" type="button">Apri Sequenze Logiche →</button>' +
+            '</div>' +
+            '<div class="home-card">' +
+              '<div>' +
+                '<div class="home-card-icon">📊</div>' +
+                '<h3 style="margin-top:10px;">Progressi / Storico</h3>' +
+                '<p class="muted">Controlla i punteggi raggiunti negli esercizi di memoria, le sequenze completate e lo storico con data e ora.</p>' +
+              '</div>' +
+              '<button id="home-go-progress" class="btn-secondary" type="button">Vedi Progressi e Storico →</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('home-go-memory').addEventListener('click', function () { navigate('memory-list'); });
+        document.getElementById('home-go-seq').addEventListener('click', function () { navigate('sequences'); });
+        document.getElementById('home-go-progress').addEventListener('click', function () { navigate('progress'); });
+      }
+
+      // =========================================================
+      // VISTA LISTA ESERCIZI DI MEMORIA
+      // =========================================================
+      function renderMemoryList() {
+        var html =
+          '<div class="card flex-between">' +
+            '<div>' +
+              '<h2>Esercizi di Memoria Intermedia</h2>' +
+              '<p class="muted" style="margin:0;">Ogni scheda parte con la fase di osservazione e timer, poi nasconde gli elementi per rispondere e infine mostra la correzione.</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="schede-grid">';
+
+        MEMORY_EXERCISES.forEach(function (ex) {
+          var best = getBestMemoryRecord(ex.id);
+          var badgeHtml = best
+            ? '<span class="badge badge-success">✓ Migliore: ' + best.score + ' / ' + best.maxScore + '</span>'
+            : '<span class="badge">Da fare</span>';
+          html +=
+            '<div class="scheda-item">' +
+              '<div>' +
+                '<div class="flex-between mb-12">' +
+                  '<span class="badge badge-primary">' + esc(ex.badge) + '</span>' +
+                  badgeHtml +
+                '</div>' +
+                '<h3>' + esc(ex.title) + '</h3>' +
+                '<p class="muted">Tempo consigliato: <strong>' + ex.recommendedSeconds + ' secondi</strong> (oppure ' + Math.round(ex.recommendedSeconds * 1.5) + 's con +50%)</p>' +
+              '</div>' +
+              '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+                '<button class="btn-primary start-mem-btn" data-id="' + ex.id + '" data-extra="0" type="button" style="flex:1;">▶ Avvia (' + ex.recommendedSeconds + 's)</button>' +
+                '<button class="btn-secondary start-mem-btn" data-id="' + ex.id + '" data-extra="1" type="button">+50% tempo</button>' +
+              '</div>' +
+            '</div>';
+        });
+
+        html += '</div>';
+        root.innerHTML = html;
+
+        var btns = root.querySelectorAll('.start-mem-btn');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            startMemoryExercise(btn.getAttribute('data-id'), btn.getAttribute('data-extra') === '1');
+          });
+        });
+      }
+
+      // =========================================================
+      // LOGICA & RENDER SINGOLO ESERCIZIO DI MEMORIA
+      // =========================================================
+      function startMemoryExercise(exId, useExtraTime) {
+        var ex = MEMORY_EXERCISES.find(function (item) { return item.id === exId; });
+        if (!ex) return;
+        stopTimer();
+
+        var totalSec = useExtraTime ? Math.round(ex.recommendedSeconds * 1.5) : ex.recommendedSeconds;
+        var answers = {};
+
+        if (ex.type === 'word_grid') {
+          answers.words = new Array(12).fill('');
+          answers.q_row1_center = '';
+          answers.q_last_center = '';
+        } else if (ex.type === 'pairs') {
+          answers.pairs = {};
+          ex.prompts.forEach(function (p) { answers.pairs[p.word] = ''; });
+        } else if (ex.type === 'symbol_grid') {
+          answers.grid = [
+            ['', '', '', ''],
+            ['', '', '', ''],
+            ['', '', '', '']
+          ];
+          answers.selectedSymbol = '○';
+          answers.selectedCell = { r: 0, c: 0 };
+          answers.q1_a = '';
+          answers.q1_b = '';
+          answers.q2_b3 = '';
+          answers.q3_circles = '';
+          answers.q4_square_a = '';
+        } else if (ex.type === 'story') {
+          answers.storyQ = {};
+          ex.questions.forEach(function (q) { answers.storyQ[q.id] = ''; });
+        }
+
+        state.memorySession = {
+          ex: ex,
+          phase: 'observe', // 'observe' | 'answer' | 'review'
+          useExtraTime: !!useExtraTime,
+          totalSeconds: totalSec,
+          remainingSeconds: totalSec,
+          paused: false,
+          answers: answers,
+          review: null,
+          historyIndex: null
+        };
+
+        startObservationTimer();
+        navigate('memory-run');
+      }
+
+      function startObservationTimer() {
+        stopTimer();
+        state.timerInterval = setInterval(function () {
+          var ses = state.memorySession;
+          if (!ses || ses.phase !== 'observe' || ses.paused) return;
+          ses.remainingSeconds -= 1;
+          if (ses.remainingSeconds <= 0) {
+            ses.remainingSeconds = 0;
+            stopTimer();
+            ses.phase = 'answer';
+            render();
+            return;
+          }
+          var clockEl = document.getElementById('mem-timer-clock');
+          var fillEl = document.getElementById('mem-timer-fill');
+          if (clockEl) clockEl.textContent = ses.remainingSeconds + 's';
+          if (fillEl) {
+            var pct = Math.max(0, Math.min(100, (ses.remainingSeconds / ses.totalSeconds) * 100));
+            fillEl.style.width = pct + '%';
+          }
+        }, 1000);
+      }
+
+      function renderMemoryRun() {
+        var ses = state.memorySession;
+        if (!ses) {
+          navigate('memory-list');
+          return;
+        }
+        var ex = ses.ex;
+
+        if (ses.phase === 'observe') {
+          renderMemoryObserve(ses, ex);
+        } else if (ses.phase === 'answer') {
+          renderMemoryAnswer(ses, ex);
+        } else {
+          renderMemoryReview(ses, ex);
+        }
+      }
+
+      function renderMemoryObserve(ses, ex) {
+        var pct = Math.max(0, Math.min(100, (ses.remainingSeconds / ses.totalSeconds) * 100));
+        var html =
+          '<div class="flex-between mb-12">' +
+            '<button id="mem-back-list" class="btn-neutral btn-sm" type="button">← Tutte le schede</button>' +
+            '<span class="badge badge-primary">' + esc(ex.badge) + ' • Fase: Osserva</span>' +
+          '</div>' +
+          '<div class="card">' +
+            '<h2>' + esc(ex.title) + '</h2>' +
+            '<p class="muted">' + esc(ex.instruction) + '</p>' +
+            '<div class="timer-panel">' +
+              '<div class="timer-row">' +
+                '<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">' +
+                  '<span id="mem-timer-clock" class="timer-clock">' + ses.remainingSeconds + 's</span>' +
+                  '<span class="badge ' + (ses.useExtraTime ? 'badge-accent' : 'badge-primary') + '">' +
+                    (ses.useExtraTime ? 'Tempo +50% attivo (' + ses.totalSeconds + 's)' : 'Tempo consigliato (' + ses.totalSeconds + 's)') +
+                  '</span>' +
+                '</div>' +
+                '<div class="timer-controls">' +
+                  '<button id="btn-timer-pause" class="btn-secondary btn-sm" type="button">' + (ses.paused ? '▶ Riprendi' : '⏸ Pausa') + '</button>' +
+                  '<button id="btn-timer-plus50" class="btn-neutral btn-sm" type="button">' + (ses.useExtraTime ? '⏱ Torna a tempo base' : '⏱ +50% tempo') + '</button>' +
+                  '<button id="btn-timer-restart" class="btn-neutral btn-sm" type="button">🔄 Riavvia</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="timer-progress-track">' +
+                '<div id="mem-timer-fill" class="timer-progress-fill" style="width:' + pct + '%;"></div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="text-align:center; font-weight:800; color:var(--primary); letter-spacing:0.05em; margin-bottom:8px;">DA MEMORIZZARE</div>';
+
+        html += renderStimulusHTML(ex);
+
+        html +=
+            '<div class="mt-18" style="display:flex; justify-content:center;">' +
+              '<button id="btn-hide-now" class="btn-accent" type="button" style="min-width:290px; font-size:21px;">🙈 Nascondi subito / Ho memorizzato</button>' +
+            '</div>' +
+          '</div>';
+
+        root.innerHTML = html;
+
+        document.getElementById('mem-back-list').addEventListener('click', function () {
+          navigate('memory-list');
+        });
+        document.getElementById('btn-timer-pause').addEventListener('click', function () {
+          ses.paused = !ses.paused;
+          render();
+        });
+        document.getElementById('btn-timer-plus50').addEventListener('click', function () {
+          startMemoryExercise(ex.id, !ses.useExtraTime);
+        });
+        document.getElementById('btn-timer-restart').addEventListener('click', function () {
+          startMemoryExercise(ex.id, ses.useExtraTime);
+        });
+        document.getElementById('btn-hide-now').addEventListener('click', function () {
+          stopTimer();
+          ses.phase = 'answer';
+          render();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+      }
+
+      function renderStimulusHTML(ex) {
+        if (ex.type === 'word_grid') {
+          var h = '<div class="word-grid">';
+          ex.rows.forEach(function (row) {
+            row.forEach(function (w) {
+              h += '<div class="word-tile">' + esc(w) + '</div>';
+            });
+          });
+          h += '</div>';
+          return h;
+        }
+        if (ex.type === 'pairs') {
+          var h = '<table class="pairs-table" aria-label="Coppie di parole da memorizzare"><tbody>';
+          ex.pairs.forEach(function (pair) {
+            h += '<tr><td>' + esc(pair[0]) + '</td><td>' + esc(pair[1]) + '</td></tr>';
+          });
+          h += '</tbody></table>';
+          return h;
+        }
+        if (ex.type === 'symbol_grid') {
+          var h = '<div class="symbol-table-wrap"><table class="symbol-table" aria-label="Griglia delle figure"><thead><tr><th></th>';
+          ex.colHeaders.forEach(function (col) { h += '<th>' + esc(col) + '</th>'; });
+          h += '</tr></thead><tbody>';
+          ex.grid.forEach(function (row, rIdx) {
+            h += '<tr><th>' + esc(ex.rowHeaders[rIdx]) + '</th>';
+            row.forEach(function (sym) {
+              h += '<td class="symbol-cell-static">' + esc(sym) + '</td>';
+            });
+            h += '</tr>';
+          });
+          h += '</tbody></table></div>';
+          return h;
+        }
+        if (ex.type === 'story') {
+          return '<div class="story-box">' + esc(ex.story) + '</div>';
+        }
+        return '';
+      }
+
+      function renderMemoryAnswer(ses, ex) {
+        var html =
+          '<div class="flex-between mb-12">' +
+            '<button id="mem-back-list" class="btn-neutral btn-sm" type="button">← Tutte le schede</button>' +
+            '<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">' +
+              '<span class="badge badge-accent">' + esc(ex.badge) + ' • Fase: Rispondi</span>' +
+              '<button id="btn-mem-restart-obs" class="btn-secondary btn-sm" type="button">🔄 Riavvia scheda</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<h2>' + esc(ex.title) + ' – Rispondi</h2>' +
+            '<p class="muted">Gli elementi da memorizzare sono nascosti. Compila le risposte con calma.</p>';
+
+        if (ex.type === 'word_grid') {
+          html +=
+            '<div class="question-block">' +
+              '<label class="question-label">' + esc(ex.questions[0].prompt) + '</label>' +
+              '<p class="muted" style="font-size:17px;">Puoi scrivere fino a 12 parole, una per casella (maiuscole o minuscole non fanno differenza).</p>' +
+              '<div class="words-input-grid">';
+          for (var i = 0; i < 12; i++) {
+            html += '<input type="text" class="input-box word-free-input" data-idx="' + i + '" placeholder="Parola ' + (i + 1) + '" value="' + esc(ses.answers.words[i]) + '" autocomplete="off" autocorrect="off" spellcheck="false">';
+          }
+          html += '</div></div>' +
+            '<div class="question-block">' +
+              '<label class="question-label" for="inp-q-row1">' + esc(ex.questions[1].prompt) + '</label>' +
+              '<input id="inp-q-row1" type="text" class="input-box" placeholder="Scrivi la parola..." value="' + esc(ses.answers.q_row1_center) + '" autocomplete="off" autocorrect="off" spellcheck="false">' +
+            '</div>' +
+            '<div class="question-block">' +
+              '<label class="question-label" for="inp-q-last">' + esc(ex.questions[2].prompt) + '</label>' +
+              '<input id="inp-q-last" type="text" class="input-box" placeholder="Scrivi la parola..." value="' + esc(ses.answers.q_last_center) + '" autocomplete="off" autocorrect="off" spellcheck="false">' +
+            '</div>';
+        } else if (ex.type === 'pairs') {
+          html += '<p style="font-weight:700; margin-bottom:14px;">Scrivi la parola che era abbinata a ciascuna parola indicata:</p>';
+          ex.prompts.forEach(function (p) {
+            html +=
+              '<div class="pair-answer-row">' +
+                '<div class="pair-prompt-chip">' + esc(p.word) + '</div>' +
+                '<input type="text" class="input-box pair-inp" data-word="' + esc(p.word) + '" placeholder="Parola abbinata a ' + esc(p.word) + '..." value="' + esc(ses.answers.pairs[p.word] || '') + '" autocomplete="off" autocorrect="off" spellcheck="false">' +
+              '</div>';
+          });
+        } else if (ex.type === 'symbol_grid') {
+          html +=
+            '<div class="question-block">' +
+              '<div class="question-label">Ricostruisci la griglia delle figure</div>' +
+              '<p class="muted" style="font-size:17px;">1) Tocca una casella della griglia e poi scegli il simbolo sotto (oppure scegli un simbolo e tocca le caselle). Tocca ✕ per svuotare la casella selezionata.</p>' +
+              '<div class="symbol-table-wrap"><table class="symbol-table" aria-label="Griglia interattiva delle figure"><thead><tr><th></th>';
+          ex.colHeaders.forEach(function (col) { html += '<th>' + esc(col) + '</th>'; });
+          html += '</tr></thead><tbody>';
+          ex.rowHeaders.forEach(function (rowLbl, rIdx) {
+            html += '<tr><th>' + esc(rowLbl) + '</th>';
+            ex.colHeaders.forEach(function (colLbl, cIdx) {
+              var val = ses.answers.grid[rIdx][cIdx];
+              var isSel = ses.answers.selectedCell && ses.answers.selectedCell.r === rIdx && ses.answers.selectedCell.c === cIdx;
+              html += '<td><button type="button" class="symbol-cell-btn ' + (isSel ? 'active-cell' : '') + '" data-r="' + rIdx + '" data-c="' + cIdx + '" aria-label="Casella ' + rowLbl + colLbl + '">' + (val ? esc(val) : '&nbsp;') + '</button></td>';
+            });
+            html += '</tr>';
+          });
+          html += '</tbody></table></div>' +
+              '<div class="symbol-palette">' +
+                '<span style="font-weight:700; margin-right:6px;">Simboli:</span>';
+          ex.symbols.forEach(function (sym) {
+            var sel = ses.answers.selectedSymbol === sym ? 'selected' : '';
+            html += '<button type="button" class="palette-btn ' + sel + '" data-sym="' + esc(sym) + '">' + esc(sym) + '</button>';
+          });
+          html += '<button type="button" id="btn-clear-cell" class="btn-neutral btn-sm">✕ Svuota casella</button>' +
+              '</div>' +
+            '</div>';
+
+          html +=
+            '<div class="question-block">' +
+              '<label class="question-label">' + esc(ex.questions[0].prompt) + '</label>' +
+              '<div style="display:flex; gap:12px; flex-wrap:wrap;">' +
+                '<input id="inp-s2-q1a" type="text" class="input-box" style="max-width:170px;" placeholder="Es. A4" value="' + esc(ses.answers.q1_a) + '" autocomplete="off">' +
+                '<input id="inp-s2-q1b" type="text" class="input-box" style="max-width:170px;" placeholder="Es. C1" value="' + esc(ses.answers.q1_b) + '" autocomplete="off">' +
+              '</div>' +
+            '</div>' +
+            '<div class="question-block">' +
+              '<label class="question-label">' + esc(ex.questions[1].prompt) + '</label>' +
+              '<div style="display:flex; gap:10px; flex-wrap:wrap;">';
+          ex.symbols.forEach(function (sym) {
+            var active = ses.answers.q2_b3 === sym ? 'selected' : '';
+            html += '<button type="button" class="palette-btn s2-q2-pick ' + active + '" data-sym="' + esc(sym) + '">' + esc(sym) + '</button>';
+          });
+          html += '</div></div>' +
+            '<div class="question-block">' +
+              '<label class="question-label" for="inp-s2-q3">' + esc(ex.questions[2].prompt) + '</label>' +
+              '<input id="inp-s2-q3" type="text" inputmode="numeric" class="input-box" style="max-width:180px;" placeholder="Numero" value="' + esc(ses.answers.q3_circles) + '" autocomplete="off">' +
+            '</div>' +
+            '<div class="question-block">' +
+              '<label class="question-label" for="inp-s2-q4">' + esc(ex.questions[3].prompt) + '</label>' +
+              '<input id="inp-s2-q4" type="text" class="input-box" style="max-width:180px;" placeholder="Es. A3" value="' + esc(ses.answers.q4_square_a) + '" autocomplete="off">' +
+            '</div>';
+        } else if (ex.type === 'story') {
+          ex.questions.forEach(function (q) {
+            html +=
+              '<div class="question-block">' +
+                '<label class="question-label" for="story-' + q.id + '">' + esc(q.prompt) + '</label>' +
+                '<input id="story-' + q.id + '" type="text" class="input-box story-q-inp" data-qid="' + q.id + '" placeholder="Scrivi la tua risposta..." value="' + esc(ses.answers.storyQ[q.id] || '') + '" autocomplete="off">' +
+              '</div>';
+          });
+        }
+
+        html +=
+            '<div class="mt-18" style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">' +
+              '<button id="btn-mem-submit" class="btn-primary" type="button" style="min-width:260px; font-size:21px;">✔ Verifica e mostra soluzioni</button>' +
+            '</div>' +
+          '</div>';
+
+        root.innerHTML = html;
+
+        document.getElementById('mem-back-list').addEventListener('click', function () { navigate('memory-list'); });
+        document.getElementById('btn-mem-restart-obs').addEventListener('click', function () {
+          startMemoryExercise(ex.id, ses.useExtraTime);
+        });
+
+        // Bind input listeners to preserve answers across re-renders
+        if (ex.type === 'word_grid') {
+          root.querySelectorAll('.word-free-input').forEach(function (inp) {
+            inp.addEventListener('input', function () {
+              ses.answers.words[parseInt(inp.getAttribute('data-idx'), 10)] = inp.value;
+            });
+          });
+          document.getElementById('inp-q-row1').addEventListener('input', function (e) { ses.answers.q_row1_center = e.target.value; });
+          document.getElementById('inp-q-last').addEventListener('input', function (e) { ses.answers.q_last_center = e.target.value; });
+        } else if (ex.type === 'pairs') {
+          root.querySelectorAll('.pair-inp').forEach(function (inp) {
+            inp.addEventListener('input', function () {
+              ses.answers.pairs[inp.getAttribute('data-word')] = inp.value;
+            });
+          });
+        } else if (ex.type === 'symbol_grid') {
+          root.querySelectorAll('.symbol-cell-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var r = parseInt(btn.getAttribute('data-r'), 10);
+              var c = parseInt(btn.getAttribute('data-c'), 10);
+              ses.answers.selectedCell = { r: r, c: c };
+              if (ses.answers.selectedSymbol) {
+                ses.answers.grid[r][c] = ses.answers.selectedSymbol;
+              }
+              render();
+            });
+          });
+          root.querySelectorAll('.symbol-palette .palette-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var sym = btn.getAttribute('data-sym');
+              ses.answers.selectedSymbol = sym;
+              if (ses.answers.selectedCell) {
+                ses.answers.grid[ses.answers.selectedCell.r][ses.answers.selectedCell.c] = sym;
+              }
+              render();
+            });
+          });
+          document.getElementById('btn-clear-cell').addEventListener('click', function () {
+            if (ses.answers.selectedCell) {
+              ses.answers.grid[ses.answers.selectedCell.r][ses.answers.selectedCell.c] = '';
+              render();
+            }
+          });
+          document.getElementById('inp-s2-q1a').addEventListener('input', function (e) { ses.answers.q1_a = e.target.value; });
+          document.getElementById('inp-s2-q1b').addEventListener('input', function (e) { ses.answers.q1_b = e.target.value; });
+          root.querySelectorAll('.s2-q2-pick').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              ses.answers.q2_b3 = btn.getAttribute('data-sym');
+              render();
+            });
+          });
+          document.getElementById('inp-s2-q3').addEventListener('input', function (e) { ses.answers.q3_circles = e.target.value; });
+          document.getElementById('inp-s2-q4').addEventListener('input', function (e) { ses.answers.q4_square_a = e.target.value; });
+        } else if (ex.type === 'story') {
+          root.querySelectorAll('.story-q-inp').forEach(function (inp) {
+            inp.addEventListener('input', function () {
+              ses.answers.storyQ[inp.getAttribute('data-qid')] = inp.value;
+            });
+          });
+        }
+
+        document.getElementById('btn-mem-submit').addEventListener('click', function () {
+          evaluateMemorySession(ses);
+          ses.phase = 'review';
+          render();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        });
+      }
+
+      function evaluateMemorySession(ses) {
+        var ex = ses.ex;
+        var score = 0;
+        var maxScore = 0;
+        var details = {};
+
+        if (ex.type === 'word_grid') {
+          var expected = ex.questions[0].expectedWords;
+          var enteredNormalized = [];
+          ses.answers.words.forEach(function (w) {
+            // Supporta anche se l'utente scrive più parole separate da virgola o spazio in una casella
+            var parts = String(w || '').split(/[\s,;]+/).map(stripAccents).filter(Boolean);
+            parts.forEach(function (p) {
+              if (enteredNormalized.indexOf(p) === -1) enteredNormalized.push(p);
+            });
+          });
+
+          var foundWords = [];
+          var missedWords = [];
+          expected.forEach(function (ew) {
+            if (enteredNormalized.indexOf(stripAccents(ew)) !== -1) {
+              foundWords.push(ew);
+              score += 1;
+            } else {
+              missedWords.push(ew);
+            }
+          });
+          maxScore += expected.length;
+
+          var q2Ok = stripAccents(ses.answers.q_row1_center) === stripAccents(ex.questions[1].answer);
+          var q3Ok = stripAccents(ses.answers.q_last_center) === stripAccents(ex.questions[2].answer);
+          if (q2Ok) score += 1;
+          if (q3Ok) score += 1;
+          maxScore += 2;
+
+          details = {
+            foundWords: foundWords,
+            missedWords: missedWords,
+            q2Ok: q2Ok,
+            q3Ok: q3Ok
+          };
+        } else if (ex.type === 'pairs') {
+          var pairResults = [];
+          ex.prompts.forEach(function (p) {
+            var userVal = ses.answers.pairs[p.word] || '';
+            var ok = stripAccents(userVal) === stripAccents(p.answer);
+            if (ok) score += 1;
+            maxScore += 1;
+            pairResults.push({ word: p.word, userVal: userVal, expected: p.answer, ok: ok });
+          });
+          details = { pairResults: pairResults };
+        } else if (ex.type === 'symbol_grid') {
+          var gridCorrect = 0;
+          var gridTotal = 12;
+          for (var r = 0; r < 3; r++) {
+            for (var c = 0; c < 4; c++) {
+              if (ses.answers.grid[r][c] === ex.grid[r][c]) {
+                gridCorrect += 1;
+              }
+            }
+          }
+          score += gridCorrect;
+          maxScore += gridTotal;
+
+          var c1 = normText(ses.answers.q1_a).toUpperCase().replace(/\s+/g, '');
+          var c2 = normText(ses.answers.q1_b).toUpperCase().replace(/\s+/g, '');
+          var q1Ok = (c1 !== c2) && ((c1 === 'A4' && c2 === 'C1') || (c1 === 'C1' && c2 === 'A4'));
+          var q2Ok = ses.answers.q2_b3 === ex.questions[1].answer;
+          var q3Ok = normText(ses.answers.q3_circles) === ex.questions[2].answer;
+          var q4Ok = normText(ses.answers.q4_square_a).toUpperCase().replace(/\s+/g, '') === ex.questions[3].answer;
+
+          [q1Ok, q2Ok, q3Ok, q4Ok].forEach(function (ok) {
+            if (ok) score += 1;
+            maxScore += 1;
+          });
+
+          details = {
+            gridCorrect: gridCorrect,
+            gridTotal: gridTotal,
+            q1Ok: q1Ok,
+            q2Ok: q2Ok,
+            q3Ok: q3Ok,
+            q4Ok: q4Ok
+          };
+        } else if (ex.type === 'story') {
+          var storyChecks = {};
+          ex.questions.forEach(function (q) {
+            var ansNorm = stripAccents(ses.answers.storyQ[q.id] || '');
+            var autoOk = ansNorm.length > 0 && q.keywords.some(function (kw) {
+              return ansNorm.indexOf(stripAccents(kw)) !== -1;
+            });
+            storyChecks[q.id] = autoOk;
+            if (autoOk) score += 1;
+            maxScore += 1;
+          });
+          details = { storyChecks: storyChecks };
+        }
+
+        ses.review = {
+          score: score,
+          maxScore: maxScore,
+          details: details
+        };
+
+        var record = {
+          id: ex.id,
+          title: ex.badge + ' – ' + ex.title,
+          score: score,
+          maxScore: maxScore,
+          timestamp: Date.now(),
+          extraTime: ses.useExtraTime
+        };
+        state.progress.memoryHistory.unshift(record);
+        ses.historyIndex = 0;
+        saveProgress();
+      }
+
+      function renderMemoryReview(ses, ex) {
+        var rev = ses.review;
+        var ratio = rev.maxScore > 0 ? rev.score / rev.maxScore : 0;
+        var bannerCls = ratio >= 0.7 ? 'good' : 'mid';
+
+        var html =
+          '<div class="flex-between mb-12">' +
+            '<button id="mem-back-list" class="btn-neutral btn-sm" type="button">← Tutte le schede</button>' +
+            '<div style="display:flex; gap:10px; flex-wrap:wrap;">' +
+              '<button id="btn-mem-retry" class="btn-secondary btn-sm" type="button">🔄 Ripeti scheda</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="result-banner ' + bannerCls + '">' +
+            '<div style="font-size:26px; font-weight:800;">Punteggio: ' + rev.score + ' / ' + rev.maxScore + '</div>' +
+            '<div>' + (ratio >= 0.85 ? 'Ottimo lavoro, Maria Grazia!' : ratio >= 0.55 ? 'Buon risultato! Controlla qui sotto le soluzioni.' : 'Un passo alla volta: rivedi le soluzioni qui sotto.') + '</div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<h2>' + esc(ex.title) + ' – Correzione e soluzioni</h2>';
+
+        if (ex.type === 'word_grid') {
+          var d = rev.details;
+          html +=
+            '<div class="review-item ' + (d.foundWords.length === 12 ? 'ok' : '') + '">' +
+              '<strong>1. Parole ricordate (' + d.foundWords.length + ' / 12):</strong>' +
+              '<p class="mt-12"><strong>Trovate:</strong> ' + (d.foundWords.length ? esc(d.foundWords.join(', ')) : 'nessuna') + '</p>' +
+              '<p><strong>Mancanti:</strong> ' + (d.missedWords.length ? '<span style="color:var(--error); font-weight:700;">' + esc(d.missedWords.join(', ')) + '</span>' : 'nessuna!') + '</p>' +
+            '</div>' +
+            '<div class="review-item ' + (d.q2Ok ? 'ok' : 'ko') + '">' +
+              '<strong>2. Prima riga, al centro:</strong> ' +
+              (d.q2Ok ? '✓ Esatto (' + esc(ex.questions[1].answer) + ')' : '✗ Hai scritto "' + esc(ses.answers.q_row1_center || '—') + '" — Soluzione: <strong>' + esc(ex.questions[1].answer) + '</strong>') +
+            '</div>' +
+            '<div class="review-item ' + (d.q3Ok ? 'ok' : 'ko') + '">' +
+              '<strong>3. Ultima riga, al centro:</strong> ' +
+              (d.q3Ok ? '✓ Esatto (' + esc(ex.questions[2].answer) + ')' : '✗ Hai scritto "' + esc(ses.answers.q_last_center || '—') + '" — Soluzione: <strong>' + esc(ex.questions[2].answer) + '</strong>') +
+            '</div>' +
+            '<h3 class="mt-18">Tabella originale</h3>' +
+            renderStimulusHTML(ex);
+        } else if (ex.type === 'pairs') {
+          rev.details.pairResults.forEach(function (pr) {
+            html +=
+              '<div class="review-item ' + (pr.ok ? 'ok' : 'ko') + '">' +
+                '<strong>' + esc(pr.word) + '</strong> → ' +
+                (pr.ok
+                  ? '✓ Esatto: <strong>' + esc(pr.expected) + '</strong>'
+                  : '✗ Hai scritto "' + esc(pr.userVal || '—') + '" — Soluzione: <strong>' + esc(pr.expected) + '</strong>') +
+              '</div>';
+          });
+        } else if (ex.type === 'symbol_grid') {
+          var sd = rev.details;
+          html +=
+            '<div class="review-item ' + (sd.gridCorrect === 12 ? 'ok' : '') + '">' +
+              '<strong>Griglia interattiva ricostruita: ' + sd.gridCorrect + ' / ' + sd.gridTotal + ' caselle esatte</strong>' +
+              '<div class="symbol-table-wrap mt-12"><table class="symbol-table"><thead><tr><th></th>';
+          ex.colHeaders.forEach(function (col) { html += '<th>' + esc(col) + '</th>'; });
+          html += '</tr></thead><tbody>';
+          ex.grid.forEach(function (row, rIdx) {
+            html += '<tr><th>' + esc(ex.rowHeaders[rIdx]) + '</th>';
+            row.forEach(function (expectedSym, cIdx) {
+              var userSym = ses.answers.grid[rIdx][cIdx];
+              var ok = userSym === expectedSym;
+              var bg = ok ? 'var(--success-soft)' : 'var(--error-soft)';
+              html += '<td style="background:' + bg + '; font-size:26px;">' +
+                (ok ? esc(expectedSym) : '<span title="Tua risposta">' + esc(userSym || '—') + '</span> <small style="display:block; font-size:15px; color:var(--text);">Sol: ' + esc(expectedSym) + '</small>') +
+              '</td>';
+            });
+            html += '</tr>';
+          });
+          html += '</tbody></table></div></div>' +
+            '<div class="review-item ' + (sd.q1Ok ? 'ok' : 'ko') + '">' +
+              '<strong>1. Stelle:</strong> ' +
+              (sd.q1Ok ? '✓ Esatto (A4 e C1)' : '✗ Hai scritto "' + esc((ses.answers.q1_a || '—') + ', ' + (ses.answers.q1_b || '—')) + '" — Soluzione: <strong>A4 e C1</strong>') +
+            '</div>' +
+            '<div class="review-item ' + (sd.q2Ok ? 'ok' : 'ko') + '">' +
+              '<strong>2. Casella B3:</strong> ' +
+              (sd.q2Ok ? '✓ Esatto (○)' : '✗ Hai scelto "' + esc(ses.answers.q2_b3 || '—') + '" — Soluzione: <strong>○</strong>') +
+            '</div>' +
+            '<div class="review-item ' + (sd.q3Ok ? 'ok' : 'ko') + '">' +
+              '<strong>3. Numero totale di cerchi:</strong> ' +
+              (sd.q3Ok ? '✓ Esatto (3)' : '✗ Hai scritto "' + esc(ses.answers.q3_circles || '—') + '" — Soluzione: <strong>3</strong>') +
+            '</div>' +
+            '<div class="review-item ' + (sd.q4Ok ? 'ok' : 'ko') + '">' +
+              '<strong>4. Quadrato della riga A:</strong> ' +
+              (sd.q4Ok ? '✓ Esatto (A3)' : '✗ Hai scritto "' + esc(ses.answers.q4_square_a || '—') + '" — Soluzione: <strong>A3</strong>') +
+            '</div>';
+        } else if (ex.type === 'story') {
+          html += '<p class="muted">Confronta le tue risposte con la soluzione attesa. Puoi confermare o correggere il punteggio con il pulsante "Risposta corretta".</p>';
+          ex.questions.forEach(function (q) {
+            var userAns = ses.answers.storyQ[q.id] || '';
+            var isOk = !!rev.details.storyChecks[q.id];
+            html +=
+              '<div class="review-item ' + (isOk ? 'ok' : 'ko') + '">' +
+                '<div style="font-weight:700; margin-bottom:6px;">' + esc(q.prompt) + '</div>' +
+                '<div><strong>Tua risposta:</strong> ' + esc(userAns || '—') + '</div>' +
+                '<div><strong>Risposta di riferimento:</strong> ' + esc(q.reference) + '</div>' +
+                '<div class="mt-12">' +
+                  '<button type="button" class="btn-sm ' + (isOk ? 'btn-success' : 'btn-secondary') + ' toggle-story-ok" data-qid="' + q.id + '">' +
+                    (isOk ? '✓ Risposta corretta (confermata)' : 'Segna come risposta corretta') +
+                  '</button>' +
+                '</div>' +
+              '</div>';
+          });
+          html += '<h3 class="mt-18">Testo del racconto</h3>' + renderStimulusHTML(ex);
+        }
+
+        html += '</div>';
+        root.innerHTML = html;
+
+        document.getElementById('mem-back-list').addEventListener('click', function () { navigate('memory-list'); });
+        document.getElementById('btn-mem-retry').addEventListener('click', function () {
+          startMemoryExercise(ex.id, ses.useExtraTime);
+        });
+
+        if (ex.type === 'story') {
+          root.querySelectorAll('.toggle-story-ok').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var qid = btn.getAttribute('data-qid');
+              rev.details.storyChecks[qid] = !rev.details.storyChecks[qid];
+              var newScore = 0;
+              ex.questions.forEach(function (q) {
+                if (rev.details.storyChecks[q.id]) newScore += 1;
+              });
+              rev.score = newScore;
+              if (ses.historyIndex !== null && state.progress.memoryHistory[ses.historyIndex]) {
+                state.progress.memoryHistory[ses.historyIndex].score = newScore;
+                saveProgress();
+              }
+              render();
+            });
+          });
+        }
+      }
+
+      // =========================================================
+      // VISTA SEQUENZE LOGICHE
+      // =========================================================
+      function renderSequences() {
+        var totalSolved = countSolvedTotal();
+        var activeLevelObj = SEQUENCE_LEVELS.find(function (l) { return l.id === state.activeSeqLevel; }) || SEQUENCE_LEVELS[0];
+
+        var html =
+          '<div class="card">' +
+            '<div class="flex-between">' +
+              '<div>' +
+                '<h2>Sequenze Logiche</h2>' +
+                '<p class="muted" style="margin:0;">Trova la regola e scrivi i due numeri mancanti. I progressi si salvano automaticamente.</p>' +
+              '</div>' +
+              '<div class="badge badge-success" style="font-size:19px;">Totale risolte: ' + totalSolved + ' / 32</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tabs-row">';
+
+        SEQUENCE_LEVELS.forEach(function (lvl) {
+          var solvedLvl = countSolvedInLevel(lvl);
+          var isAct = lvl.id === activeLevelObj.id ? 'active' : '';
+          html +=
+            '<button type="button" class="tab-btn ' + isAct + '" data-lvl="' + lvl.id + '">' +
+              esc(lvl.name) + ' (' + solvedLvl + '/8)' +
+            '</button>';
+        });
+
+        html += '</div>' +
+          '<div class="mb-12" style="padding:0 4px;">' +
+            '<h3>' + esc(activeLevelObj.name) + ' — <span class="muted" style="font-weight:500;">' + esc(activeLevelObj.subtitle) + '</span></h3>' +
+          '</div>';
+
+        activeLevelObj.items.forEach(function (seq) {
+          var isSolved = !!state.progress.solvedSequences[seq.id];
+          var vals = state.seqInputs[seq.id] || (isSolved ? [String(seq.ans[0]), String(seq.ans[1])] : ['', '']);
+          var fb = state.seqFeedback[seq.id] || null;
+          var showRule = !!state.seqShowRule[seq.id];
+
+          var c1Cls = fb ? (fb.c1 ? 'input-ok' : 'input-ko') : (isSolved ? 'input-ok' : '');
+          var c2Cls = fb ? (fb.c2 ? 'input-ok' : 'input-ko') : (isSolved ? 'input-ok' : '');
+
+          html +=
+            '<div class="seq-card ' + (isSolved ? 'solved' : '') + '" id="card-' + seq.id + '">' +
+              '<div class="seq-header">' +
+                '<span class="badge badge-primary">Sequenza ' + esc(seq.num) + '</span>' +
+                (isSolved ? '<span class="badge badge-success">✓ Risolta</span>' : '<span class="badge">Da completare</span>') +
+              '</div>' +
+              '<div class="seq-numbers">';
+
+          seq.given.forEach(function (n) {
+            html += '<div class="seq-num">' + n + '</div>';
+          });
+
+          html +=
+                '<input type="text" inputmode="numeric" class="seq-input ' + c1Cls + '" data-seq="' + seq.id + '" data-pos="0" aria-label="Primo numero mancante sequenza ' + seq.num + '" placeholder="?" value="' + esc(vals[0]) + '">' +
+                '<input type="text" inputmode="numeric" class="seq-input ' + c2Cls + '" data-seq="' + seq.id + '" data-pos="1" aria-label="Secondo numero mancante sequenza ' + seq.num + '" placeholder="?" value="' + esc(vals[1]) + '">' +
+              '</div>' +
+              '<div class="seq-actions">' +
+                '<button type="button" class="btn-primary btn-sm btn-seq-verify" data-seq="' + seq.id + '">✔ Verifica</button>' +
+                '<button type="button" class="btn-secondary btn-sm btn-seq-rule" data-seq="' + seq.id + '">' + (showRule ? 'Nascondi aiuto' : '💡 Aiuto / Regola') + '</button>' +
+                '<button type="button" class="btn-neutral btn-sm btn-seq-sol" data-seq="' + seq.id + '">👁 Mostra soluzione</button>' +
+              '</div>';
+
+          if (fb) {
+            html += '<div class="seq-feedback ' + (fb.ok ? 'ok' : 'ko') + '">' + esc(fb.msg) + '</div>';
+          }
+          if (showRule) {
+            html += '<div class="seq-rule-box"><strong>Regola logica:</strong> ' + esc(seq.rule) + '</div>';
+          }
+
+          html += '</div>';
+        });
+
+        root.innerHTML = html;
+
+        // Bind tab buttons
+        root.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeSeqLevel = btn.getAttribute('data-lvl');
+            render();
+          });
+        });
+
+        // Bind sequence inputs
+        root.querySelectorAll('.seq-input').forEach(function (inp) {
+          inp.addEventListener('input', function () {
+            var sid = inp.getAttribute('data-seq');
+            var pos = parseInt(inp.getAttribute('data-pos'), 10);
+            if (!state.seqInputs[sid]) state.seqInputs[sid] = ['', ''];
+            state.seqInputs[sid][pos] = inp.value;
+          });
+        });
+
+        // Bind verify
+        root.querySelectorAll('.btn-seq-verify').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-seq');
+            var seq = findSequenceById(sid);
+            if (!seq) return;
+            var vals = state.seqInputs[sid] || ['', ''];
+            var v1 = parseSeqInt(vals[0]);
+            var v2 = parseSeqInt(vals[1]);
+            var c1 = v1 !== null && v1 === seq.ans[0];
+            var c2 = v2 !== null && v2 === seq.ans[1];
+
+            if (c1 && c2) {
+              state.seqFeedback[sid] = { ok: true, c1: true, c2: true, msg: '✓ Bravissima! Entrambi i numeri sono corretti (' + seq.ans[0] + ' e ' + seq.ans[1] + ').' };
+              state.progress.solvedSequences[sid] = true;
+              saveProgress();
+            } else if (v1 === null || v2 === null) {
+              state.seqFeedback[sid] = { ok: false, c1: c1, c2: c2, msg: 'Inserisci entrambi i numeri mancanti (puoi usare anche il segno meno se serve).' };
+            } else {
+              var hint = c1 ? 'Il primo numero è giusto, riprova il secondo.' : (c2 ? 'Il secondo numero è giusto, riprova il primo.' : 'Non è esatto, riprova oppure tocca "Aiuto / Regola".');
+              state.seqFeedback[sid] = { ok: false, c1: c1, c2: c2, msg: '✗ ' + hint };
+            }
+            render();
+          });
+        });
+
+        // Bind rule toggle
+        root.querySelectorAll('.btn-seq-rule').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-seq');
+            state.seqShowRule[sid] = !state.seqShowRule[sid];
+            render();
+          });
+        });
+
+        // Bind show solution
+        root.querySelectorAll('.btn-seq-sol').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var sid = btn.getAttribute('data-seq');
+            var seq = findSequenceById(sid);
+            if (!seq) return;
+            state.seqInputs[sid] = [String(seq.ans[0]), String(seq.ans[1])];
+            state.seqShowRule[sid] = true;
+            state.seqFeedback[sid] = { ok: true, c1: true, c2: true, msg: 'Soluzione mostrata: ' + seq.ans[0] + ' e ' + seq.ans[1] + '.' };
+            render();
+          });
+        });
+      }
+
+      function parseSeqInt(str) {
+        var cleaned = String(str || '').trim().replace(/\u2212/g, '-');
+        if (!/^-?\d+$/.test(cleaned)) return null;
+        return parseInt(cleaned, 10);
+      }
+
+      function findSequenceById(sid) {
+        for (var i = 0; i < SEQUENCE_LEVELS.length; i++) {
+          for (var j = 0; j < SEQUENCE_LEVELS[i].items.length; j++) {
+            if (SEQUENCE_LEVELS[i].items[j].id === sid) return SEQUENCE_LEVELS[i].items[j];
+          }
+        }
+        return null;
+      }
+
+      // =========================================================
+      // VISTA PROGRESSI E STORICO
+      // =========================================================
+      function renderProgress() {
+        var totalSeq = countSolvedTotal();
+        var pctSeq = Math.round((totalSeq / 32) * 100);
+
+        var html =
+          '<div class="card">' +
+            '<div class="flex-between">' +
+              '<h2>I progressi di Maria Grazia</h2>' +
+              '<button id="btn-reset-progress" class="btn-danger btn-sm" type="button">🗑️ Azzera progressi</button>' +
+            '</div>' +
+            '<div class="mt-18">' +
+              '<div class="flex-between">' +
+                '<strong>Sequenze Logiche risolte</strong>' +
+                '<span class="badge badge-success">' + totalSeq + ' / 32 (' + pctSeq + '%)</span>' +
+              '</div>' +
+              '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + pctSeq + '%;"></div></div>' +
+              '<div style="display:flex; gap:10px; flex-wrap:wrap;">';
+
+        SEQUENCE_LEVELS.forEach(function (lvl) {
+          html += '<span class="badge">' + esc(lvl.name) + ': ' + countSolvedInLevel(lvl) + ' / 8</span>';
+        });
+
+        html += '</div></div></div>';
+
+        html +=
+          '<div class="card">' +
+            '<h3>Storico Esercizi di Memoria (' + state.progress.memoryHistory.length + ')</h3>';
+
+        if (state.progress.memoryHistory.length === 0) {
+          html += '<p class="muted">Non hai ancora completato esercizi di memoria. Scegli una scheda dalla sezione Memoria per iniziare!</p>';
+        } else {
+          state.progress.memoryHistory.forEach(function (item) {
+            var good = item.maxScore > 0 && (item.score / item.maxScore) >= 0.7;
+            html +=
+              '<div class="review-item ' + (good ? 'ok' : '') + '">' +
+                '<div class="flex-between">' +
+                  '<strong>' + esc(item.title) + '</strong>' +
+                  '<span class="badge ' + (good ? 'badge-success' : 'badge-accent') + '">' + item.score + ' / ' + item.maxScore + '</span>' +
+                '</div>' +
+                '<div class="muted" style="font-size:16px; margin-top:4px;">' +
+                  esc(formatDateTime(item.timestamp)) + (item.extraTime ? ' • Tempo +50%' : ' • Tempo standard') +
+                '</div>' +
+              '</div>';
+          });
+        }
+
+        html += '</div>';
+        root.innerHTML = html;
+
+        document.getElementById('btn-reset-progress').addEventListener('click', function () {
+          openConfirm(
+            'Azzera tutti i progressi?',
+            'Verranno cancellati sia lo storico degli esercizi di memoria sia le sequenze logiche risolte. Questa azione non si può annullare.',
+            function () {
+              state.progress = { solvedSequences: {}, memoryHistory: [] };
+              state.seqInputs = {};
+              state.seqFeedback = {};
+              state.seqShowRule = {};
+              saveProgress();
+              render();
+            }
+          );
+        });
+      }
+
+      // Avvio
+      render();
+    })();
+  </script>
+</body>
+</html>
