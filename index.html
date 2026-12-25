@@ -758,6 +758,7 @@
     </div>
   </header>
 
+  <div id="storage-notice" role="status" aria-live="polite" style="max-width:1040px;margin:12px auto 0;padding:0 18px;font-weight:700;"></div>
   <main id="app-root" class="container"></main>
 
   <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -1031,31 +1032,63 @@
       // =========================================================
       // STATO & PERSISTENZA
       // =========================================================
+      var storageStatus = '';
+      var protectSavedData = false;
+
+      function emptyProgress() {
+        return { solvedSequences: {}, memoryHistory: [] };
+      }
+
+      function readProgressData(parsed) {
+        if (!parsed || typeof parsed.solvedSequences !== 'object' ||
+            parsed.solvedSequences === null || Array.isArray(parsed.solvedSequences) ||
+            !Array.isArray(parsed.memoryHistory)) throw new Error('Dati non validi');
+        var result = emptyProgress();
+        SEQUENCE_LEVELS.forEach(function (level) {
+          level.items.forEach(function (item) {
+            if (parsed.solvedSequences[item.id] === true) result.solvedSequences[item.id] = true;
+          });
+        });
+        parsed.memoryHistory.forEach(function (entry) {
+          var ex = entry && MEMORY_EXERCISES.find(function (item) { return item.id === entry.id; });
+          if (!ex || !Number.isFinite(entry.timestamp) || !Number.isFinite(entry.score) ||
+              !Number.isFinite(entry.maxScore) || entry.score < 0 ||
+              entry.maxScore <= 0 || entry.score > entry.maxScore) throw new Error('Storico non valido');
+          result.memoryHistory.push({
+            id: ex.id, title: ex.badge + ' – ' + ex.title, score: entry.score,
+            maxScore: entry.maxScore, timestamp: entry.timestamp, extraTime: !!entry.extraTime
+          });
+        });
+        return result;
+      }
+
       function loadProgress() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            return { solvedSequences: {}, memoryHistory: [] };
-          }
-          var parsed = JSON.parse(raw);
-          return {
-            solvedSequences: parsed && typeof parsed.solvedSequences === 'object' && parsed.solvedSequences !== null ? parsed.solvedSequences : {},
-            memoryHistory: Array.isArray(parsed && parsed.memoryHistory) ? parsed.memoryHistory : []
-          };
+          if (!raw) return emptyProgress();
+          return readProgressData(JSON.parse(raw));
         } catch (e) {
-          return { solvedSequences: {}, memoryHistory: [] };
+          protectSavedData = true;
+          storageStatus = 'Non è stato possibile leggere i progressi salvati. Non verranno sovrascritti. Mantieni aperta questa pagina e scarica una copia prima di chiuderla.';
+          return emptyProgress();
         }
       }
 
       function saveProgress() {
+        if (protectSavedData) return false;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+          var serialized = JSON.stringify(state.progress);
+          localStorage.setItem(STORAGE_KEY, serialized);
+          if (localStorage.getItem(STORAGE_KEY) !== serialized) throw new Error('Verifica fallita');
+          storageStatus = 'Progressi salvati su questo dispositivo.';
+          return true;
         } catch (e) {
-          // Ignora eventuali limiti storage
+          storageStatus = 'Attenzione: il salvataggio non è riuscito. I risultati restano in questa pagina finché è aperta. Scarica subito una copia da Progressi.';
+          return false;
         }
       }
 
-      var state = {
+            var state = {
         view: 'home', // 'home' | 'memory-list' | 'memory-run' | 'sequences' | 'progress'
         activeSeqLevel: 'L1',
         seqInputs: {},     // { [seqId]: [val1, val2] }
@@ -1211,6 +1244,7 @@
       // RENDER PRINCIPALE
       // =========================================================
       function render() {
+        document.getElementById('storage-notice').textContent = storageStatus;
         updateTopbarButtons();
         if (state.view === 'home') {
           topTitle.textContent = 'Esercizi per Maria Grazia';
@@ -2111,6 +2145,58 @@
       // =========================================================
       // VISTA PROGRESSI E STORICO
       // =========================================================
+      // Resoconto e copia di sicurezza restano sul dispositivo: nessuna trasmissione.
+      function reportText() {
+        var lines = ['Resoconto esercizi', 'Generato: ' + formatDateTime(Date.now()), '',
+          'MEMORIA'];
+        var completed = 0;
+        MEMORY_EXERCISES.forEach(function (ex) {
+          var records = state.progress.memoryHistory.filter(function (h) { return h.id === ex.id; });
+          if (records.length) completed++;
+          var best = getBestMemoryRecord(ex.id);
+          var last = records.slice().sort(function (a, b) { return b.timestamp - a.timestamp; })[0];
+          lines.push(ex.title + ': ' + (best ? records.length + ' sessioni, migliore ' +
+            best.score + '/' + best.maxScore + ', ultima ' + last.score + '/' + last.maxScore +
+            ' (' + formatDateTime(last.timestamp) + ')' : 'Da fare'));
+        });
+        lines.push('Schede svolte: ' + completed + '/' + MEMORY_EXERCISES.length,
+          '', 'SEQUENZE', 'Risolte: ' + countSolvedTotal() + '/32');
+        SEQUENCE_LEVELS.forEach(function (level) {
+          var missing = level.items.filter(function (item) { return !state.progress.solvedSequences[item.id]; });
+          lines.push(level.name + ': ' + countSolvedInLevel(level) + '/' + level.items.length +
+            (missing.length ? ' — da completare: ' + missing.map(function (item) { return item.num; }).join(', ') : ' — completato'));
+        });
+        lines.push('', 'Riepilogo dei risultati registrati, non una valutazione clinica.');
+        if (storageStatus) lines.push(storageStatus);
+        return lines.join('\n');
+      }
+
+      function downloadPrivateFile(filename, content, mime) {
+        var url = URL.createObjectURL(new Blob([content], { type: mime }));
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function mergeProgress(a, b) {
+        var merged = emptyProgress(), seen = new Set();
+        [a,b].forEach(function (progress) {
+          Object.keys(progress.solvedSequences).forEach(function (key) {
+            if (progress.solvedSequences[key] === true) merged.solvedSequences[key] = true;
+          });
+          progress.memoryHistory.forEach(function (record) {
+            var key = [record.id, record.timestamp, record.score, record.maxScore, record.extraTime].join('|');
+            if (!seen.has(key)) { seen.add(key); merged.memoryHistory.push(record); }
+          });
+        });
+        merged.memoryHistory.sort(function (a,b) { return b.timestamp - a.timestamp; });
+        return merged;
+      }
+
       function renderProgress() {
         var totalSeq = countSolvedTotal();
         var pctSeq = Math.round((totalSeq / 32) * 100);
@@ -2157,8 +2243,38 @@
           });
         }
 
-        html += '</div>';
+        html += '</div>' + '<div class="card">' + '<h3>Resoconto e copie private</h3>' +
+          '<p class="muted">I dati rimangono su questo dispositivo. Puoi salvare il resoconto e conservare una copia di sicurezza da ripristinare senza cancellare i risultati presenti.</p>' +
+          '<button id="btn-report" class="btn-primary" type="button">Scarica resoconto</button> ' +
+          '<button id="btn-backup" class="btn-secondary" type="button">Scarica copia</button> ' +
+          '<button id="btn-import" class="btn-neutral" type="button">Ripristina copia</button>' +
+          '<input id="backup-file" type="file" accept=".json,application/json" class="hidden" aria-label="Seleziona copia dei progressi">' +
+          '<pre style="white-space:pre-wrap;font:inherit;overflow-wrap:anywhere;">' + esc(reportText()) + '</pre></div>';
         root.innerHTML = html;
+
+        document.getElementById('btn-report').addEventListener('click', function () {
+          downloadPrivateFile('resoconto-esercizi.txt', reportText(), 'text/plain;charset=utf-8');
+        });
+        document.getElementById('btn-backup').addEventListener('click', function () {
+          downloadPrivateFile('copia-progressi.json', JSON.stringify({ version: 1, progress: state.progress }, null, 2), 'application/json');
+        });
+        var backupFile = document.getElementById('backup-file');
+        document.getElementById('btn-import').addEventListener('click', function () { backupFile.click(); });
+        backupFile.addEventListener('change', async function () {
+          var file = backupFile.files && backupFile.files[0];
+          if (!file) return;
+          try {
+            if (file.size > 2000000) throw new Error('File troppo grande');
+            var backup = JSON.parse(await file.text());
+            if (backup.version !== 1) throw new Error('Versione non valida');
+            var imported = readProgressData(backup.progress);
+            state.progress = mergeProgress(state.progress, imported);
+            saveProgress();
+          } catch (e) {
+            storageStatus = 'La copia non è valida. Nessun progresso esistente è stato cancellato.';
+          }
+          render();
+        });
 
         document.getElementById('btn-reset-progress').addEventListener('click', function () {
           openConfirm(
